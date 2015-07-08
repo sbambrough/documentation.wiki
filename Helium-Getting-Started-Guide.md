@@ -6,15 +6,15 @@ This document describes how to get started with the Helium 96Board community dev
 
 **The following information is provided in these release notes:**
 
-1. [Using Debian](#section-1)<br/>Information on using the Debian 8.0 ("jessie") OS software on the Helium board.
+1. [Using the Helium Board](#section-1)<br/>Information on using the Helium board and the Debian 8.0 ("jessie") OS software on the Helium board.
 2. [Updating Debian on the Helium](#section-2)<br/>Information on updating Debian 8.0 on the Helium board.
-3. [Board Recovery](#section-3)<br/>Information on board recovery and/or loading bootloader software onto the Helium board
+3. [Board Recovery](#section-3)<br/>Information on board recovery and loading a bootloader onto the Helium board.
 4. [Hardware notes](#section-4)
 5. [Known Issues](#section-5)
-6. [Building Software from Source Code](#section-6)<br/>Information on building software for the Helium board from source code
+6. [Building Software from Source Code](#section-6)<br/>Information on building software for the Helium board from source code.
 7. [Appendices](#appendix-1)<br/>Information on the partition table used on Helium and the contents of the boot partition.
 
-## 1. Debian Linux <a name="section-1"></a>
+## 1. Using the Helium Board <a name="section-1"></a>
 To get started you will need a power supply, a USB ethernet adapter and a USB keyboard and mouse. 
 
 **IMPORTANT NOTES**
@@ -290,43 +290,20 @@ Your bootloader has been successfully installed and you are now ready to install
 ## 4. Hardware Notes <a name="section-4"></a>
 
 ### Schematics and Helium Board Hardware User Guide
-- [Schematics](https://www.96boards.org/hikey-schematics)
-- [Hardware User Guide](https://www.96boards.org/hikey-userguide)
+- [Schematics](https://www.96boards.org/hikey-schematics)  NEEDS REVIEW, need link
+- Hardware User Guide is not available.
 
-### CPU Load <a name="section-41"></a>
-The supplied Linux 3.18-based kernel supports the thermal protection framework and DVFS. This will cause the Helium CPU core frequencies to be reduced from the maximum 1.2GHz if the thermal setpoint of the SoC is reached. In an extreme case thermal shutoff will occur if DVFS has not been effective at reducing the SoC temperature to an acceptable level.
+### HDMI Port <a name="section-41"></a>
+At present the HDMI port is not supported.  We expect a future software update to support EDID and setting of alternate video modes for the display.
 
-Higher performance may be obtained by using forced air (fan) cooling on the Helium board.
-
-### HDMI Port <a name="section-42"></a>
-At present the HDMI port is fixed to use 1280x720 non-interlaced at 60Hz. We expect a future software update to support EDID and setting of alternate video modes for the display. Note that the fixed settings may not work on all monitors/TVs but have been demonstrated to work on most.
-
-### USB Ports <a name="section-43"></a>
+### USB Ports <a name="section-42"></a>
 There are multiple USB ports on the Helium board:
 
 - One microUSB OTG port on the front edge of the board
 - Two Type A USB 2.0 host ports on the front edge of the board
 - One USB 2.0 host port on the high-speed expansion bus
 
-Please read the Helium Board Hardware User Guide for more information on the following hardware restrictions:
-
-1. The microUSB OTG port may be used (in host or slave mode) OR the Type A host ports may be used. They may not both be used simultaneously. If a cable is inserted into the OTG port then the Type A ports and the expansion bus port will be automatically disabled. 
-2. For the microUSB OTG port a single Low Speed (1.5Mbit/sec), Full Speed (12Mbit/sec) or High Speed (480Mbit/sec) device is supported.
-3. For the USB host ports all attached USB devices MUST be one of the following two options:
-  - Low Speed (1.5Mbit/sec) and Full Speed (12Mbit/sec) devices, or
-  - High Speed devices (480Mbit/sec)
-
-If a mixture of High Speed and Low/Full speed devices are attached the devices will not operate correctly. This also applies if any hubs are attached to the ports.
-
-The reason for this limitation is that USB 2.0 split transfers are not supported by the mobile-targeted SoC hardware USB implementation.
-
-In order to address this limitation the USB ports are by default configured into Low/Full speed operation.
-
-In Debian the `usb_speed utility` (use `-h` option for help) is provided in `/home/linaro/bin` to switch the USB ports between modes (see [Other Useful Information in Section 1](#section-15) above for details on this utility).
- 
-In the AOSP build a small application is provided (usb-speed-switch) to change between High Speed and Full Speed operation.
-
-### UART Ports <a name="section-44"></a>
+### UART Ports <a name="section-43"></a>  NEEDS REVIEW
 In Debian the two 96Boards expansion IO UART serial ports will appear as `/dev/ttyAMA2` and `/dev/ttyAMA3` and are configured at 9600 baud by default. Note that /dev/ttyAMA3 requires an updated build from the daily snapshots. 
 
 Note that the LS expansion port I/O pins on the 96Boards 2mm header, including the UART signals, are at 1.8V levels. 
@@ -353,241 +330,61 @@ To view the open bugs, click <a href="https://bugs.96boards.org/buglist.cgi?bug_
 
 To add a new bug, click <a href="https://bugs.96boards.org/enter_bug.cgi?product=Helium" target="_blank">here</a> and fill in the form.  Alternatively go to the site <a href="https://bugs.96boards.org/" target="_blank">site</a>, click on the New menu item, then click on Consumer Edition Boards, then click on Helium, and finally fill in the form.
 
-## 6. Building Software from Source Code <a name="section-6"></a>
+## 6. Building Software from Source Code <a name="section-6"></a>  NEEDS REVIEW
 
-To build a kernel using a linux computer use the following instructions. These assume that you have a good level of knowledge in using Linaro tools and building Linux kernels.
+To build a kernel using a Linux computer use the following instructions. These assume that you have a good level of knowledge in using Linaro tools and building Linux kernels.
 
-The Helium kernel sources are located at: [https://github.com/96boards/linux](https://github.com/96boards/linux)
+The Helium kernel sources for now are located at: [https://git.linaro.org/people/rob.herring/linux.git](https://git.linaro.org/people/rob.herring/linux.git)
 
 To build a kernel, make sure you have an AArch64 cross-toolchain installed on your linux computer, and configured to cross compile to ARMv8 code. For example, Linaro GCC 4.9:
 ```
-$ wget http://releases.linaro.org/14.09/components/toolchain/binaries/gcc-linaro-aarch64-linux-gnu-4.9-2014.09_linux.tar.xz
+$ wget http://releases.linaro.org/15.02/components/toolchain/binaries/aarch64-linux-gnu/gcc-linaro-4.9-2015.02-3-x86_64_aarch64-linux-gnu.tar.xz
 $ mkdir ~/arm64-tc/bin
-$ tar --strip-components=1 -C ~/arm64-tc/bin -xf gcc-linaro-aarch64-linux-gnu-4.9-2014.09_linux.tar.xz
+$ tar --strip-components=1 -C ~/arm64-tc/bin -xf gcc-linaro-4.9-2015.02-3-x86_64_aarch64-linux-gnu.tar.xz
 $ export PATH=~/arm64-tc/bin:$PATH
 ```
-
 Note: the toolchain binaries are for a 32 bit host system. On Debian/Ubuntu, you should install multiarch-support and enabled i386 architecture. On Fedora, you should install glibc.i686 package.
 
 The following instructions can then be used to build the kernel:
 
 Git clone the source code tree:
 ```
-$ git clone https://github.com/96boards/linux.git
-$ git checkout -b working-hikey 96boards-hikey-15.05
+$ git clone https://git.linaro.org/people/rob.herring/linux.git
+$ git checkout -b working-helium v41-pxa1928
 ```
 
 To build the kernel:
 ```
-$ export LOCALVERSION="-linaro-hikey"
+$ export LOCALVERSION="-linaro-helium"
 
 $ make distclean 
-$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- defconfig 
-$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j8 Image modules hi6220-hikey.dtb
+$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- pxa1928_defconfig 
+$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j8 Image modules HELIUM.dtb NEEDS REVIEW
 ```
 
-You will need to decide whether you want your kernel to built for internal eMMC usage, or usage on an installed microSD card.
+Note: if you make ANY of your own changes to the tagged tree your built kernel will be named 4.1.0-linaro-helium+ (use `uname -a` to see the kernel name). This means that the installed kernel modules in /lib/modules will not work correctly unless you install a new set of kernel modules in /lib/modules from your kernel build.
 
-
-The rootfs included in each Helium release uses a different wifi driver than the one defined in the kernel.config file present in the release page.
-https://builds.96boards.org/snapshots/hikey/linaro/debian/latest
-
-By default, Helium includes the TI R8.5 wl18 driver (some information below)
-http://processors.wiki.ti.com/index.php/WL18xx_System_Build_Scripts
-
-In order to compile and install this driver you will have to do the following:
-
-```
-$ git clone https://github.com/96boards/linux linux.git
-$ cd linux.git
-$ git clone https://github.com/96boards/wilink8-wlan_build-utilites.git build_utilities.git
-$ git clone -b hikey https://github.com/96boards/wilink8-wlan_wl18xx.git build_utilities.git/src/driver
-$ git clone -b R8.5  https://github.com/96boards/wilink8-wlan_wl18xx_fw.git build_utilities.git/src/fw_download
-$ git clone -b hikey https://github.com/96boards/wilink8-wlan_backports.git build_utilities.git/src/backports
-$ patch -p1 < build_utilities.git/patches/hikey_patches/0001-defconfig-hikey-discard-CFG80211-and-MAC80211.patch
-```
-
-Then compile the kernel as usual. 
-Before building the kernel drivers, create a file build_utilities.git/setup-env using the build_utilities.git/setup-env.sample as reference.
-
-Please ignore any warnings/errors reported during the following steps
-
-```
-$ cd linux.git
-$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j8 modules INSTALL_MOD_PATH=./build_utilities.git/fs modules_install
-$ cd build_utilities.git
-$ ./build_wl18xx.sh modules
-$ ./build_wl18xx.sh firmware
-```
-
-Now, all the kernel drivers and kernel firmwares have been installed in build_utilities.git/fs/lib.
-
-Make sure to remove the following file: lib/firmware/ti-connectivity/wl18xx-conf.bin to avoid the possibility of a format mismatch (the new firmware wl18xx-fw-4.bin uses its internal conf data)
-
-You could now chown root:root the directory, compress it and decompress it in your final target (or an intermediate rootfs if you are generating an image)
-
-```
-$ cd build_utilities.git/fs/lib
-$ rm firmware/ti-connectivity/wl18xx-conf.bin
-$ sudo chown -R root:root *
-$ sudo tar jcvf fw-modules.tar.bz2 * 
-```
-
-To include the drivers compiled above in a jessie image you would:
-
-a) install simg2img and make_ext4fs both from Linaro's modified package 'android-tools-fsutils' 
-
-```
-$ wget http://repo.linaro.org/ubuntu/linaro-overlay/pool/main/a/android-tools/android-tools-fsutils_4.2.2+git20130218-3ubuntu41+linaro1_amd64.deb
-$ sudo dpkg -i --force-all android-tools-fsutils_*.deb
-```
-
-b) then do the following 
-
-```
-$ gzip -d -c hikey_jessie_developer.img.gz > /tmp/jessie.img
-$ simg2img /tmp/jessie.img /tmp/raw.img
-$ mkdir /tmp/mnt
-$ sudo mount /tmp/raw.img /tmp/mnt
-$ cd /tmp/mnt/lib/
-$ sudo tar xvf fw-modules.tar.bz2
-$ cd /tmp/
-$ sudo make_ext4fs -o -L rootfs -l 1500M -s jessie.updated.img mnt/ 
-$ sudo umount mnt/
-```
-
-Notice that by rebuilding the image file you could also transfer your public ssh keys or private files - like wifi credentials - to the target before booting it.
-
-At this point you would have an image with the required drivers.
-
-### Install onto eMMC
-
-To build the boot image for eMMC:
-
-**Method 1 - Build from scratch**
-
-Create a dummy ramdisk for the ramdisk image:
-```
-$ touch initrd ; echo initrd | cpio -ov > initrd.img
-```
-
-Create the boot image:
-```
-$ echo "console=tty0 console=ttyAMA0,115200n8 root=/dev/disk/by-partlabel/system rootwait rw" > cmdline
-$ mkdir boot-fat
-$ dd if=/dev/zero of=boot-fat.emmc.img bs=512 count=131072
-$ sudo mkfs.fat -n "BOOT IMG" boot-fat.emmc.img
-$ sudo mount -o loop,rw,sync boot-fat.emmc.img boot-fat
-$ sudo cp -a arch/arm64/boot/Image boot-fat/Image
-$ sudo cp arch/arm64/boot/dts/hi6220-hikey.dtb boot-fat/lcb.dtb
-$ sudo cp initrd.img boot-fat/ramdisk.img
-$ sudo cp cmdline boot-fat/cmdline
-$ sudo umount boot-fat
-$ rm -rf boot-fat
-```
-
-After the above, you can flash the boot-fat.emmc.img to eMMC with the command:
-```
-$ sudo fastboot flash boot boot-fat.emmc.img
-$ sudo fastboot reboot
-```
-
-**Method 2 - Use an existing boot-fat.emmc.img**
-```
-$ mkdir tmp
-$ sudo mount boot-fat.emmc.img tmp
-$ sudo cp YOUR-KERNEL-BUILD/arch/arm64/boot/Image tmp/Image
-$ sudo cp YOUR-KERNEL-BUILD/arch/arm64/boot/dts/hi6220-hikey.dtb tmp/lcb.dtb
-$ sudo umount tmp
-$ rm -rf tmp
-```
-
-After the above, you can flash the boot-fat.emmc.img to eMMC with the command:
-```
-$ sudo fastboot flash boot boot-fat.emmc.img
-$ sudo fastboot reboot
-```
-
-Note: if you make ANY of your own changes to the tagged tree your built kernel will be named 3.18.0-linaro-hikey+ (use `uname -a` to see the kernel name). This means that the installed kernel modules in /lib/modules will not work correctly unless you install a new set of kernel modules in /lib/modules from your kernel build.
-
-### Install onto the SD card
-
-1. Use the kernel Image and hi6220-hikey.dtb as explained above.
-2. Prepare your SD card. See [Section 3: Using an SD Card]() for more information. There will be two partitions on it: `boot` and `rootfs`
-3. Insert your SD card into your Linux PC and copy your newly built kernel and device tree blob onto the SD card boot partition - use your own SD card /dev device in place of /dev/sda1:
-```
-$ sudo cp arch/arm64/boot/Image /dev/sda1/boot/Image
-$ sudo cp arch/arm64/boot/dts/hi6220-hikey.dtb /dev/sda1/boot/lcb.dtb
-```
-
-Note: File names must not be changed - Refer to [Appendix 1](appendix-1) to see the 4 files that are expected to be in the boot partition. If any of these are missing from the SD card boot partition, Helium will fall back to the eMMC boot partition and boot from eMMC.
-
-Plug your SD card to Helium board.
-
-**Source for jessie rootfs build**
+**Source for Debian Jessie rootfs build**
 
 We pull all the packages from Debian official repository. The only change is the uim package. Sources are available in github at [https://github.com/96boards](https://github.com/96boards)
 
-### AOSP Build
-
-AOSP sources are hosted in these repositories:
-
-- [https://github.com/96boards/android_hardware_ti_wpan](https://github.com/96boards/android_hardware_ti_wpan)
-- [https://github.com/96boards/android_external_wpa_supplicant_8](https://github.com/96boards/android_external_wpa_supplicant_8)
-- [https://github.com/96boards/android_device_linaro_hikey](https://github.com/96boards/android_device_linaro_hikey)
-- [https://github.com/96boards/android_manifest](https://github.com/96boards/android_manifest)
-
-**Build setup**
-Please setup the host machine by following the instructions here: [http://source.android.com/source/initializing.html](http://source.android.com/source/initializing.html)
-
-NOTE: The build tries to mount a loop device as fat partition to create the boot-fat.img filesystem image. Please make sure your user is allowed to run those commands in sudo without password by running "visudo" and appending the following lines (replacing "`<USER>`" with your username):
-```
-<USER> ALL= NOPASSWD: /bin/mount
-<USER> ALL= NOPASSWD: /bin/umount
-<USER> ALL= NOPASSWD: /sbin/mkfs.fat
-<USER> ALL= NOPASSWD: /bin/cp
-```
-
-Here are the instructions on how to download the code:
-```
-$ mkdir android/
-$ cd android/
-```
-
-Download and extract the Mali vendor binaries in the above directory:
-http://builds.96boards.org/snapshots/hikey/linaro/binaries/20150607/vendor.tar.bz2
-```
-$ repo init -u https://android.googlesource.com/platform/manifest -b android-5.1.1_r1 -g "default,-device,hikey"
-$ cd .repo/
-$ git clone https://github.com/96boards/android_manifest -b android-5.0 local_manifests
-$ cd -
-$ repo sync -j8
-$ source build/envsetup.sh
-$ lunch hikey-userdebug
-$ make droidcore -j8
-$ cd out/target/product/hikey
-```
-
-Install the built files following the instructions on loading the AOSP build in [Section 2](#section-2) above. 
-
 ### Appendix 1: Partition Information <a name="appendix-1"></a>
 
-Table 1 describes the partition layout on the Helium eMMC.
+Table 1 describes the partition layout on the Helium eMMC.  NEEDS REVIEW
 
 Name | Partition | Offset | Size
 ---- | --------- | ------ | ----
-fastboot1 | -- | 0x0000_0000 | 0x0004_0000 (256KB)
 ptable | -- | 0x0000_0000 | 0x0010_0000 (1MB)
-DTIM | 1 | 0x0020_0000 | 0x0020_0000 (1MB)
+DTIM | 1 | 0x0020_0000 | 0x0020_0000 (2MB)
 bootloader | 2 | 0x00F0_0000 | 0x0010_0000 (1MB)
-boot | 3 | 0x0100_0000 | 0x0F00_0000 (1MB)
-root | 4 | 0x1000_0000 | 0x1E00_0000 (8MB)
+boot | 3 | 0x0100_0000 | 0x0F00_0000 (240MB)
+root | 4 | 0x1000_0000 | 0x1E00_0000 (480MB)
 
 Table 1: Helium Partitions
 
 Note that for the Debian build the system and userdata partitions are merged to create a single system (root file system) partition. 
 
-Table 2 describes the binaries located in the boot partition.
+Table 2 describes the binaries located in the boot partition.  NEEDS REVIEW
 
 File Name | Description | Supported Max. Size
 --------- | ----------- | -------------------
