@@ -41,25 +41,7 @@ Please refer to the Hardware User Guide (Chapter 1. Settings Jumper) for more in
 
 A few seconds after applying power the right hand green User LED0 will start flashing once per second. The next User LED1 is used as a disk indicator showing access to the on-board eMMC flash memory. <!--- The startup console messages will then appear on the connected HDMI screen. -->
 
-<!---
-### Wireless Network
-
-** Please note wireless lan is NOT supported in current builds. **
-
-The Helium board includes built in 2.4GHz IEEE802.11g/n WiFi networking. The board does not support the 5GHz band. To use the wireless LAN interface you will need to edit the following file. The command to do this is:
-```
-$ sudo vi /etc/network/interfaces.d/wlan0
-```
-Remove the # characters from the start of each line. Add your wireless network name into the ssid line, and network password into the psk line and save the file. 
-
-Next reboot the Helium board:
-```
-$ sudo reboot
-```
-After the Helium board has rebooted the wireless network should be active. The yellow LED between the microUSB and the Type A USB connector on the front board edge indicates wireless network activity. 
--->
-
-### Wired Network
+### Wired Network  NEEDS REVIEW
 You can connect to a wired network by using a USB Ethernet adapter. To use a USB ethernet adapter you will need to edit the following file. The command to do this is:
 ```
 $ sudo vi /etc/network/interfaces.d/eth0
@@ -114,12 +96,12 @@ You can search for available packages here:
 
 Search the stable distribution for packages for the Helium.
 
-**2. File Systems**
+**2. File Systems**  NEEDS REVIEW
 
 The following is the default file system layout for Helium running Linux:
 ```
-/dev/mmcblk0p4    64M    15M    49M     /boot     copy of boot file system
-/dev/mmcblk0p9    3.0G   1.2G   1.8G    /         main user space file system
+/dev/mmcblk0p3    64M    15M    49M     /boot     copy of boot file system
+/dev/mmcblk0p4    3.0G   1.2G   1.8G    /         main user space file system
 ```
 
 **3. Logging in**
