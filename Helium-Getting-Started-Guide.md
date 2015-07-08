@@ -52,6 +52,8 @@ $ sudo reboot
 ```
 After the Helium board has rebooted the wired network should be active. 
 
+If you are unsure how to use vi see: <a href="http://www.lagmonster.org/docs/vi.html" target="_blank">vi cheat sheet</a>.
+
 <!---
 ### Bluetooth
 The Helium board includes built-in Bluetooth 4.0 LE support.
