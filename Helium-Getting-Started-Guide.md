@@ -162,11 +162,11 @@ Updates to 96Boards supported operating systems will be made available from time
 
 **IMPORTANT NOTE:**<br/>The installation process will overwrite all contents of the eMMC memory. This will remove all installed software and all user files. Before updating the OS make sure that you have saved any user files or data that you want to keep onto an SD Card or USB memory stick etc.
 
-To install updates you will need a Linux PC with fastboot support. For information on installing and setting up fastboot on your Linux PC see [Section 3: Board Recovery - Installing a Bootloader](#section-3) below.
+To install updates you will need a Linux PC with fastboot support. For information on installing and setting up fastboot on your Linux PC see [Section 3: Board Recovery - Installing Fastboot on your Linux PC](#section-31) below.
 
 Once fastboot is installed on the Linux PC proceed as follows:
 
-Download the following files from:
+Download the following files from:<br/>
 [http://builds.96boards.org/snapshots/helium/linaro/debian/latest](http://builds.96boards.org/snapshots/helium/linaro/debian/latest)
   - pxa-1928-helium.dtb
   - boot.emmc.img.gz
@@ -197,21 +197,9 @@ Please read the Hardware notes and the Known Issues later in this document befor
 
 ## 3. Board Recovery <a name="section-3"></a>
 
-### Installing a Bootloader <a name="section-31"></a>
+### Installing FastBoot on a Linux PC <a name="section-31"></a>
 
-For most users a board can be “recovered” from a software failure by reloading the operating system using the instructions provided above. However, if the primary bootloader in the eMMC flash memory has been corrupted then the bootloader will need to be re-installed. This section describes how to reinstall the primary bootloader. 
-
-**Preparation**
-
-Download the following files onto a Linux PC:
-[https://builds.96boards.org/releases/hikey/linaro/binaries/latest](https://builds.96boards.org/releases/hikey/linaro/binaries/latest)
-  - ptable-linux.img
-  - fastboot1.img
-  - fastboot2.img
-  - nvme.img
-  - mcuimage.bin
-
-You will also need the fastboot application installed on your Linux PC – if this is not installed use the following commands
+You will need the fastboot application installed on your Linux PC – if this is not installed use the following commands
 ```
 $ sudo apt-get install android-tools-fastboot      On Debian/Ubuntu
 $ sudo yum install android-tools                   On Fedora
@@ -222,8 +210,8 @@ Either create the file: /etc/udev/rules.d/51-android.rules with the following co
 $ sudo vi /etc/udev/rules.d/51-android.rules       or 
 $ sudo gedit /etc/udev/rules.d/51-android.rules
 ```
- to create and edit the file.  Add the following to the file.
-
+ to create and edit the file.  Add the following to the file.  
+NEEDS VERIFICATION
 ```
 # fastboot protocol on Helium
 SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", ATTR{idProduct}=="d00d", MODE="0660", GROUP="dialout"
@@ -232,126 +220,72 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="12d1", ATTR{idProduct}=="1057", MODE="0660", 
 # rndis for Helium
 SUBSYSTEM=="usb", ATTR{idVendor}=="12d1", ATTR{idProduct}=="1050", MODE="0660", GROUP="dialout" 
 ```
-You will also need a standard microUSB cable connected between the Helium microUSB and your Linux PC. Do not power up the Helium board yet.
+
+### Installing a Bootloader <a name="section-32"></a>
+
+For most users a board can be “recovered” from a software failure by reloading the operating system using the instructions provided above. However, if the primary bootloader in the eMMC flash memory has been corrupted then the bootloader will need to be re-installed. This section describes how to reinstall the primary bootloader. 
 
 **Set Board Link options**
 
-For flashing the bootloader (fastboot), the top two links should be installed (closed) and the 3rd link should be removed (open):
+For flashing the bootloader (fastboot), a jumper must be installed on link 3-4 of J15 and the link 5-6 of J15 must be open (no jumper).
 
 Name | Link | State
 ---- | ---- | -----
-Auto Power up | Link 1-2 | closed
+Auto Power up | Link 1-2 | open or closed
 Boot Select | Link 3-4 | closed
 GPIO3-1 | Link 5-6 | open
 
-Link 1-2 causes Helium to auto-power up when power is installed. Link 3-4 causes the Helium SoC internal ROM to start up in at a special "install bootloader" mode which will install a supplied bootloader from the microUSB OTG port into RAM, and will present itself to a connected PC as a ttyUSB device.
+Link 1-2 causes Helium to auto-power up when power the power connector is inserted into the barrel jack.  If link 1-2 is not closed, it will be necessary to power press the power button on the long side of the board near the barrel jack to get the board to boot.  
 
-Please refer to the Hardware User Guide (Chapter 1. Settings Jumper) for more information on the Helium link options.
+Link 3-4 causes the Helium SoC internal ROM to start up in at a special "install bootloader" mode which will install a supplied bootloader from the microUSB OTG port into eMMC.
 
-Connect a standard microUSB to USB connector between the Helium microUSB port and your Linux PC. Connect the Helium power supply to the board.
+Connect a standard microUSB to USB connector between the Helium microUSB port and your Linux PC.
 
-**Note:** USB does NOT power the Helium board because the power supply requirements in certain use cases can exceed the power supply available on a USB port. You must use an external power supply.
+**Preparing the Flash Tool**
 
-**Note:** The Helium board will remain in USB load mode for 90 seconds from power up. If you take longer than 90 seconds to start the install then power cycle the board before trying again.
+Clone the [flashing tool](https://projectara-git.linaro.org/marvell-flashtool.git) and change into the directory:
+```
+git clone ssh://git@projectara-git.linaro.org/marvell-flashtool.git
+cd marvell-flashtool
+```
+Download the following files onto the directory:
+[https://builds.96boards.org/releases/hikey/linaro/binaries/latest](https://builds.96boards.org/releases/hikey/linaro/binaries/latest)
+  - uboot.bin
 
-Check that the Helium board has been recognized by your Linux PC:
+Move any existing u-boot-ap-module.bin, and rename uboot.bin u-boot-ap-module.bin.
 ```
-$ ls /dev/ttyUSB*
+mv u-boot-ap-module.bin u-boot-ap-module.bin.orig
+mv uboot.bin u-boot-ap-module.bin
 ```
+Now you need to build and load the wtptp kernel module:
+```
+cd driver
+make ARCH-x86
+sudo insmod wtptp.ko
+cd ..
+```
+To flash u-boot to the Helium run:
+```
+sudo ./swdl_linux -D u-boot-ap-module.blf
+```
+When prompted to connect, power on the board by connecting the power supply to the barrel jack.  If there is no jumper on link 1-2 of J15, then you may also have to press the power button near the barrel jack to get the Helium board to start up.
 
-The following instructions assume that `/dev/ttyUSB0` is the tty port for communication with the Helium board. Adjust the port for your own tty port. 
-
-[hisi-idt.py](https://raw.githubusercontent.com/96boards/burn-boot/master/hisi-idt.py) is the Python download tool for the Helium. This is used to install the bootloader as follows:
-
-Execute the following commands as a script or individually:
-
-First, get the Python script that is needed to load the initial boot software onto the SoC:
-```
-$ wget https://raw.githubusercontent.com/96boards/burn-boot/master/hisi-idt.py
-```
-
-The script was written for Python 2. Make sure you're not defaulted to Python 3 by typing:
-```
-$ python --version
-```
-
-**Note:** Python 3 currently has a serial library bug, and will fail during data transfer - so if you are using Python 3 then you will need to install and/or change to Python 2.7:
-```
-$ sudo apt-get install python2.7 python2.7-dev
-$ alias python=python2.7
-```
-
-Run the script to initially prepare fastboot:
-```
-$ sudo python hisi-idt.py -d /dev/ttyUSB0 --img1 fastboot1.img --img2 fastboot2.img
-```
-
-If you get the following error message, while running the hisi-idt.py script:
-```
-ImportError: No module named serial
-```
-Then you need to install the python-serial module, on Ubuntu/Debian run:
-```
-$ sudo apt-get install python-serial
-```
-or you can use pip install:
-```
-$ sudo pip install pyserial
-```
-If you have Python 3 installed, make sure to install with the right version, for instance:
-```
-$ sudo pip2.7 install pyserial
-```
-
-After the python command has been issued you should see the following output:
-```
-+----------------------+
- Serial:  /dev/ttyUSB0
- Image1:  fastboot1.img
- Image2:  fastboot2.img
-+----------------------+
-
-Sending fastboot1.img ...
-Done
-
-Sending fastboot2.img ...
-Done
-```
-
-Note: You may see the word “failed” before Done. This is under investigation but is not fatal. As long as the “Done” is printed at the end you may proceed.
-
-The bootloader has now been installed into RAM. Wait a few seconds for fastboot to actually load. The following fastboot commands then load the partition table, the bootloaders and other necessary files into the Helium eMMC flash memory.
-```
-$ sudo fastboot flash ptable ptable-linux.img
-$ sudo fastboot flash fastboot1 fastboot1.img
-$ sudo fastboot flash fastboot fastboot2.img
-$ sudo fastboot flash nvme nvme.img
-$ sudo fastboot flash mcuimage mcuimage.bin
-$ sudo fastboot reboot
-```
-
-Once this has been completed the bootloader has been installed into eMMC.<br/>Power off the Helium board by removing the power supply jack.
+The script will automatically install the bootloader.  Once this has been completed the bootloader has been installed into eMMC.<br/>Power off the Helium board by disconnecting the power supply from the barrel jack.
 
 Next change the link configuration as follows:
 
-1. Remove the 2nd jumper (Boot Select 3-4) so that the Helium board will boot from the newly installed bootloader in eMMC.
-2. Install the 3rd jumper (GPIO3-1 5-6) so that the Helium board will enter fastboot mode when powered up (if the link is open Helium will try to boot an OS that is not yet installed).
+1. Remove the jumper from link 3-4 so the Helium board will boot from the newly installed bootloader in eMMC.
+2. Leave the USB cable connected between your Linux PC and the micro-USB port.  The Helium will automatically boot up into fastboot mode.
 
 Now power up the Helium board again.
 
 Check that the Helium board is detected by your Linux PC:<br/>You should see the ID of the Helium board returned
 ```
 $ sudo fastboot devices
-0123456789abcdef fastboot
+???????????????? fastboot
 ```
 
-Your bootloader has been successfully installed and you are now ready to install the operating system into the eMMC flash memory (see [Section 3: Updating the OS](#section-3), above). 
-
-**Note:**<br/>The default installed bootloader is not based on open source code. We expect to make available (and pre-install) a new open source bootloader in the near future. This bootloader will be based on UEFI and include:
-- ARM Trusted Firmware
-- UEFI with DeviceTree
-- Fastboot support
-- Optional OPTEE (open source Trusted Execution Environment)
+Your bootloader has been successfully installed and you are now ready to install the operating system into the eMMC flash memory (see [Section 2: Updating Debian on the Helium](#section-2), above). 
 
 ## 4. Hardware Notes <a name="section-4"></a>
 
@@ -402,19 +336,14 @@ Note that the LS expansion port I/O pins on the 96Boards 2mm header, including t
 The following are known software issues on the current release.
 
 1. **Not Yet Supported**
-  - HDMI EDID support and video mode switching (see above)
-  - HDMI and Expansion bus audio. At present only Bluetooth audio is supported (on both Debian and AOSP builds)
-  - Video playback in Debian. This will be addressed in a future software release
-  - Some video formats are not decoded in Android, and will not be played with the current release
-  - Open source bootloader. The current bootloader is not open source and is provided by HiSilicon. An open source implementation of ARM Trusted Firmware, PSCI and UEFI with fastboot support is in development and will be made available in a future software release 
-  - Hardware graphics acceleration (Mali GPU) for OpenGL ES on the Debian build. This will be addressed in a future software release. GPU acceleration is functional in the AOSP build
-  - The Bluetooth LED is not functional in the Android build
-2. **USB gives occasional non-fatal kernel trace messages**<br/>`usb usb1: clear tt 1 (9032) error -22`<br/>This is under current investigation.
+  - SD card slot support.  Support for the SD card slot available in u-boot, but not in Linux 4.1.
+  - HDMI video displays.  Console access only available via serial terminal or SSH.
+  - HDMI and Expansion bus audio. At present only Bluetooth audio is supported.
+2. **Unique Serial ID**<br/>Support for a unique serial id is missing in u=boot.  This causes the fastboot devices to return "????????????".
 3. **Apple Bluetooth Keyboards/Mice/Trackpads do not work**<br/>This is under current investigation. 
-4. **Debian build does not handle WiFi misconfiguration**<br/>If the WiFi network is misconfigured (for example, you attempt to connect to a non-existent network or a 5GHz network (not supported), or your network password/passphrase is incorrect), then you cannot just fix the problem and proceed with a network down/up operation. The work round is to fix the configuration problem in `/etc/network/interfaces.d` and then to perform a reboot with the changes. 
-5. **Thermal Issues**<br/>Certain stress tests or heavy CPU load will cause the Helium to hang due to thermal shutdown. Power and thermal management are still being tuned on the Helium board, and this will be addressed in the 15.06 releases. In the meantime if you wish to run intensive tasks we recommend using a fan to generate good airflow across the board. 
-6. **/dev/ttyAMA3**<br/>The second expansion bus UART is not implemented. This has been fixed in the daily Snapshot builds and will be implemented in the next release. 
-7. **1.8V Expansion bus power rail**<br/>This is not enabled in the 15.05 release. This has been fixed in the daily Snapshot builds and will be implemented in the next release. 
+4. **1.8V Expansion bus power rail**<br/>This is not enabled in the 15.05 release. This has been fixed in the daily Snapshot builds and will be implemented in the next release. 
+5. **Need better UMS support**<br/>Need to allow for setting fs-types for better ums support.  Can't mount with usb mass storage gadget. 
+6. **TFTP is broken**<br/>Ethernet gadget is detected but timeout with ERROR: The remote end did not respond in time.
 
 **Reporting New Issues**
 
@@ -649,16 +578,10 @@ Name | Partition | Offset | Size
 ---- | --------- | ------ | ----
 fastboot1 | -- | 0x0000_0000 | 0x0004_0000 (256KB)
 ptable | -- | 0x0000_0000 | 0x0010_0000 (1MB)
-vrl | 1 | 0x0010_0000 | 0x0010_0000 (1MB)
-vrl_backup | 2 | 0x0020_0000 | 0x0010_0000 (1MB)
-mcuimage | 3 | 0x0030_0000 | 0x0010_0000 (1MB)
-fastboot | 4 | 0x0040_0000 | 0x0080_0000 (8MB)
-nvme | 5 | 0x00C0_0000 | 0x0020_0000 (2MB)
-boot | 6 | 0x00E0_0000 | 0x0400_0000 (64MB)
-Reserved |7 | 0x04E0_0000 | 0x1000_0000 (256MB)
-cache | 8 | 0x14E0_0000 | 0x1000_0000 (256MB)
-system | 9 | 0x24E0_0000 | 0x6000_0000 (1536MB)
-userdata | 10 | 0x84E0_0000 | 0x6000_0000 (1536MB)
+DTIM | 1 | 0x0020_0000 | 0x0020_0000 (1MB)
+bootloader | 2 | 0x00F0_0000 | 0x0010_0000 (1MB)
+boot | 3 | 0x0100_0000 | 0x0F00_0000 (1MB)
+root | 4 | 0x1000_0000 | 0x1E00_0000 (8MB)
 
 Table 1: Helium Partitions
 
