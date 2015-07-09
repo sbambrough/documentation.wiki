@@ -6,7 +6,7 @@ This document describes how to get started with the Helium 96Board community dev
 
 **The following information is provided in these release notes:**
 
-1. [Using the Helium Board](#section-1)<br/>Information on using the Helium board and the Debian 8.0 ("jessie") OS software on the Helium board.
+1. [Using the Helium Board](#section-1)<br/>Information on using the Helium board and the Debian 8.0 ("Jessie") OS software on the Helium board.
 2. [Updating Debian on the Helium](#section-2)<br/>Information on updating Debian 8.0 on the Helium board.
 3. [Board Recovery](#section-3)<br/>Information on board recovery and loading a bootloader onto the Helium board.
 4. [Hardware notes](#section-4)
@@ -19,21 +19,21 @@ To get started you will need a power supply, a USB ethernet adapter and a USB ke
 
 **IMPORTANT NOTES**
 
-- At present the HDMI display is not supported.  A future software update will introduce support for the HDMI display.
-- At present the WIFI interface not supported.  A future software update will introduce support for WIFI.
+- At present the HDMI display is not supported. A future software update will introduce support for the HDMI display.
+- At present the Wifi interface not supported. A future software update will introduce support for Wifi.
 
 ### Power Supply
-The Helium board requires an external power supply providing 12V at 2A. (The board will also work with 9V or 15V power supplies). It is not possible to power the board from a USB power supply because the board can use more power than is available from a standard USB power supply.  The Helium board uses a standard DC barrel jack with a 1.7mm barrel, center pin positive. An adapter cable is required to use power supplies with 2.1mm barrel jacks. 
+The Helium board requires an external power supply providing 12V at 2A. (The board will also work with 9V or 15V power supplies). It is not possible to power the board from a USB power supply because the board can use more power than is available from a standard USB power supply.  The Helium board uses a standard DC barrel jack with a 1.7mm barrel, center pin positive. An adapter cable is required to use power supplies with 2.1mm barrel jacks.
 
 Suggested power solutions and adapters can be found <a href="https://www.96boards.org/products/accessories/power/" target="_blank">here</a>.
 
 <!---
 ### Monitor, Keyboard and Mouse
-A standard monitor or TV supporting 720p resolution is required. The keyboard and mouse can be combined or separate. 
+A standard monitor or TV supporting 720p resolution is required. The keyboard and mouse can be combined or separate.
 -->
 
 ### Powering up the Board
-Link 1-2 causes Helium to auto-power up when power is applied. The other two links should be not fitted (open). If Link 1-2 is not installed then the back edge push button switch near the power jack is used to power on the Helium board. 
+Link 1-2 causes Helium to auto-power up when power is applied. The other two links should be not fitted (open). If Link 1-2 is not installed then the back edge push button switch near the power jack is used to power on the Helium board.
 
 <!---
 Please refer to the Hardware User Guide (Chapter 1. Settings Jumper) for more information on board link options.
@@ -41,18 +41,8 @@ Please refer to the Hardware User Guide (Chapter 1. Settings Jumper) for more in
 
 A few seconds after applying power the right hand green User LED0 will start flashing once per second. The next User LED1 is used as a disk indicator showing access to the on-board eMMC flash memory. <!--- The startup console messages will then appear on the connected HDMI screen. -->
 
-### Wired Network  NEEDS REVIEW
-You can connect to a wired network by using a USB Ethernet adapter. To use a USB ethernet adapter you will need to edit the following file. The command to do this is:
-```
-$ sudo vi /etc/network/interfaces.d/eth0
-```
-Remove the # characters from the start of each line.  Next reboot the Helium board:
-```
-$ sudo reboot
-```
-After the Helium board has rebooted the wired network should be active. 
-
-If you are unsure how to use vi see: <a href="http://www.lagmonster.org/docs/vi.html" target="_blank">vi cheat sheet</a>.
+### Wired Network
+You can connect to a wired network by using a USB Ethernet adapter. Network is automatically configured using DHCP if the USB Ethernet adapter is present.
 
 <!---
 ### Bluetooth
@@ -69,7 +59,7 @@ Click on Search to search for devices
   - Click Next (connect to audio sink)
   - After a few seconds you should see that the device has been successfully added. Click on the Close button
 
-Now open the LXMusic player from the Sound & Video menu. Create a playlist from your music files. Supported audio formats are .mp3 and .ogg. You should now be able to play from the LXMusic player. 
+Now open the LXMusic player from the Sound & Video menu. Create a playlist from your music files. Supported audio formats are .mp3 and .ogg. You should now be able to play from the LXMusic player.
 
 ### Keyboard/Mouse
 - Select the keyboard device you want to use
@@ -98,12 +88,11 @@ You can search for available packages here:
 
 Search the stable distribution for packages for the Helium.
 
-**2. File Systems**  NEEDS REVIEW
+**2. File Systems**
 
 The following is the default file system layout for Helium running Linux:
 ```
-/dev/mmcblk0p3    64M    15M    49M     /boot     copy of boot file system
-/dev/mmcblk0p4    3.0G   1.2G   1.8G    /         main user space file system
+/dev/mmcblk0p9  5.3G  820M  4.5G  16% /    main user space file system
 ```
 
 **3. Logging in**
@@ -160,7 +149,7 @@ Uncompress the *.img.gz files using your operating system file manager, or with 
 ```
 $ gunzip [filename].img.gz
 ```
-Install Link 5-6 on the Helium board. This tells the bootloader to start up in fastboot mode. 
+Install Link 5-6 on the Helium board. This tells the bootloader to start up in fastboot mode.
 
 Power on the Helium board and verify communications from the Linux PC:
 ```
@@ -197,12 +186,12 @@ $ sudo gedit /etc/udev/rules.d/51-android.rules
  to create and edit the file.  Add the following to the file.  
 NEEDS VERIFICATION
 ```
-# fastboot protocol on Helium
-SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", ATTR{idProduct}=="d00d", MODE="0660", GROUP="dialout"
-# adb protocol on Helium
-SUBSYSTEM=="usb", ATTR{idVendor}=="12d1", ATTR{idProduct}=="1057", MODE="0660", GROUP="dialout"
-# rndis for Helium
-SUBSYSTEM=="usb", ATTR{idVendor}=="12d1", ATTR{idProduct}=="1050", MODE="0660", GROUP="dialout" 
+# USB download gadget on Marvell PXA1928 Helium
+SUBSYSTEM=="usb", ATTR{idVendor}=="0451", ATTR{idProduct}=="d022", MODE="0600", GROUP="dialout"
+# Ethernet gadget on Marvell PXA1928 Helium
+SUBSYSTEM=="usb", ATTR{idVendor}=="0525", ATTR{idProduct}=="a4a1", MODE="0600", GROUP="dialout"
+# TD2 on Marvell PXA1928 Helium
+SUBSYSTEM=="usb", ATTR{idVendor}=="1286", ATTR{idProduct}=="8165", MODE="0600", GROUP="dialout"
 ```
 
 ### Installing a Bootloader <a name="section-32"></a>
@@ -233,7 +222,7 @@ git clone ssh://git@projectara-git.linaro.org/marvell-flashtool.git
 cd marvell-flashtool
 ```
 Download the following files onto the directory:
-[https://builds.96boards.org/releases/hikey/linaro/binaries/latest](https://builds.96boards.org/releases/hikey/linaro/binaries/latest)
+[https://builds.96boards.org/releases/helium/linaro/binaries/latest](https://builds.96boards.org/releases/helium/linaro/binaries/latest)
   - uboot.bin
 
 Move any existing u-boot-ap-module.bin, and rename uboot.bin u-boot-ap-module.bin.
@@ -274,7 +263,7 @@ Your bootloader has been successfully installed and you are now ready to install
 ## 4. Hardware Notes <a name="section-4"></a>
 
 ### Schematics and Helium Board Hardware User Guide
-- [Schematics](https://www.96boards.org/hikey-schematics)  NEEDS REVIEW, need link
+- [Schematics](https://www.96boards.org/helium-schematics)  NEEDS REVIEW, need link
 - Hardware User Guide is not available.
 
 ### HDMI Port <a name="section-41"></a>
@@ -288,7 +277,7 @@ There are multiple USB ports on the Helium board:
 - One USB 2.0 host port on the high-speed expansion bus
 
 ### UART Ports <a name="section-43"></a>  NEEDS REVIEW
-In Debian the two 96Boards expansion IO UART serial ports will appear as `/dev/ttyAMA2` and `/dev/ttyAMA3` and are configured at 9600 baud by default. Note that /dev/ttyAMA3 requires an updated build from the daily snapshots. 
+In Debian, the two 96Boards expansion IO UART serial ports will appear as `/dev/ttyAMA2` and `/dev/ttyAMA3` and are configured at 9600 baud by default. Note that /dev/ttyAMA3 requires an updated build from the daily snapshots. 
 
 Note that the LS expansion port I/O pins on the 96Boards 2mm header, including the UART signals, are at 1.8V levels. 
 
@@ -314,9 +303,9 @@ To view the open bugs, click <a href="https://bugs.96boards.org/buglist.cgi?bug_
 
 To add a new bug, click <a href="https://bugs.96boards.org/enter_bug.cgi?product=Helium" target="_blank">here</a> and fill in the form.  Alternatively go to the site <a href="https://bugs.96boards.org/" target="_blank">site</a>, click on the New menu item, then click on Consumer Edition Boards, then click on Helium, and finally fill in the form.
 
-## 6. Building Software from Source Code <a name="section-6"></a>  NEEDS REVIEW
+## 6. Building Software from Source Code <a name="section-6"></a>
 
-To build a kernel using a Linux computer use the following instructions. These assume that you have a good level of knowledge in using Linaro tools and building Linux kernels.
+To build a kernel using a Linux computer use the following instructions. These assume that you have a good level of knowledge in building Linux kernels.
 
 The Helium kernel sources for now are located at: [https://git.linaro.org/people/rob.herring/linux.git](https://git.linaro.org/people/rob.herring/linux.git)
 
@@ -333,50 +322,37 @@ The following instructions can then be used to build the kernel:
 
 Git clone the source code tree:
 ```
-$ git clone https://git.linaro.org/people/rob.herring/linux.git
-$ git checkout -b working-helium v41-pxa1928
+$ git clone --depth 1 -b v4.1-pxa1928 https://git.linaro.org/people/rob.herring/linux.git
 ```
 
 To build the kernel:
 ```
-$ export LOCALVERSION="-linaro-helium"
-
-$ make distclean 
+$ cd linux
 $ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- pxa1928_defconfig 
-$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j8 Image modules HELIUM.dtb NEEDS REVIEW
+$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(getconf _NPROCESSORS_ONLN) Image modules
 ```
 
 Note: if you make ANY of your own changes to the tagged tree your built kernel will be named 4.1.0-linaro-helium+ (use `uname -a` to see the kernel name). This means that the installed kernel modules in /lib/modules will not work correctly unless you install a new set of kernel modules in /lib/modules from your kernel build.
 
-**Source for Debian Jessie rootfs build**
+**Source for Debian 8.0 Jessie rootfs build**
 
-We pull all the packages from Debian official repository. The only change is the uim package. Sources are available in github at [https://github.com/96boards](https://github.com/96boards)
+We pull all the packages from Debian official repository.
 
 ### Appendix 1: Partition Information <a name="appendix-1"></a>
 
-Table 1 describes the partition layout on the Helium eMMC.  NEEDS REVIEW
+Table 1 describes the partition layout on the Helium eMMC.
 
-Name | Partition | Offset | Size
----- | --------- | ------ | ----
-ptable | -- | 0x0000_0000 | 0x0010_0000 (1MB)
-DTIM | 1 | 0x0020_0000 | 0x0020_0000 (2MB)
-bootloader | 2 | 0x00F0_0000 | 0x0010_0000 (1MB)
-boot | 3 | 0x0100_0000 | 0x0F00_0000 (240MB)
-root | 4 | 0x1000_0000 | 0x1E00_0000 (480MB)
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1            4096            8191   2.0 MiB     0700  DTIM
+   2            8192           30719   11.0 MiB    0700  recovery
+   3           30720           32767   1024.0 KiB  0700  bootloader
+   4           32768           65535   16.0 MiB    0700  boot
+   5           65536           98303   16.0 MiB    0700  dtb
+   6           98304         1671167   768.0 MiB   0700  system
+   7         1671168         2195455   256.0 MiB   0700  vendor
+   8         2195456         3244031   512.0 MiB   0700  cache
+   9         3244032        14680063   5.5 GiB     0700  userdata
 
 Table 1: Helium Partitions
 
-Note that for the Debian build the system and userdata partitions are merged to create a single system (root file system) partition. 
-
-Table 2 describes the binaries located in the boot partition.  NEEDS REVIEW
-
-File Name | Description | Supported Max. Size
---------- | ----------- | -------------------
-Image | Kernel Image<sup>1</sup> | 16MB
-ramdisk.img | Ramdisk Image | 8MB
-lcb.dtb | Device Tree Binary<sup>2</sup> |512KB
-cmdline | Command line text file | 512B
-
-Table 2: boot partition files
-
-Note<sup>1</sup>: Kernel build image: `arch/arm64/boot/image`<br/>Note<sup>2</sup>: DTB: `arch/arm64/boot/dts/hi6220-hikey.dtb`
+Note<sup>1</sup>: Kernel build image: `arch/arm64/boot/Image`<br/>Note<sup>2</sup>: DTB: `arch/arm64/boot/dts/marvell/pxa1928-helium.dtb`
