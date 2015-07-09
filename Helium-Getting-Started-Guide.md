@@ -341,7 +341,7 @@ We pull all the packages from Debian official repository.
 ### Appendix 1: Partition Information <a name="appendix-1"></a>
 
 Table 1 describes the partition layout on the Helium eMMC.
-
+```
 Number  Start (sector)    End (sector)  Size       Code  Name
    1            4096            8191   2.0 MiB     0700  DTIM
    2            8192           30719   11.0 MiB    0700  recovery
@@ -352,7 +352,7 @@ Number  Start (sector)    End (sector)  Size       Code  Name
    7         1671168         2195455   256.0 MiB   0700  vendor
    8         2195456         3244031   512.0 MiB   0700  cache
    9         3244032        14680063   5.5 GiB     0700  userdata
-
+```
 Table 1: Helium Partitions
 
 Note<sup>1</sup>: Kernel build image: `arch/arm64/boot/Image`<br/>Note<sup>2</sup>: DTB: `arch/arm64/boot/dts/marvell/pxa1928-helium.dtb`
