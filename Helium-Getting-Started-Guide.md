@@ -206,7 +206,7 @@ Name | Link | State
 ---- | ---- | -----
 Auto Power up | Link 1-2 | open or closed
 Boot Select | Link 3-4 | closed
-GPIO3-1 | Link 5-6 | open
+GPIO_8 | Link 5-6 | open
 
 Link 1-2 causes Helium to auto-power up when power the power connector is inserted into the barrel jack.  If link 1-2 is not closed, it will be necessary to power press the power button on the long side of the board near the barrel jack to get the board to boot.  
 
