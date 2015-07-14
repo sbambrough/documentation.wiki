@@ -200,7 +200,7 @@ For most users a board can be “recovered” from a software failure by reloadi
 
 **Set Board Link options**
 
-For flashing the bootloader (fastboot), a jumper must be installed on link 3-4 of J15 and the link 5-6 of J15 must be open (no jumper).
+For flashing the bootloader (u-boot), a jumper must be installed on link 3-4 of J15 and the link 5-6 of J15 must be open (no jumper).
 
 Name | Link | State
 ---- | ---- | -----
@@ -216,30 +216,18 @@ Connect a standard microUSB to USB connector between the Helium microUSB port an
 
 **Preparing the Flash Tool**
 
-Clone the [flashing tool](https://projectara-git.linaro.org/marvell-flashtool.git) and change into the directory:
+Extract marvell-flashtool.tgz or clone the [flashing tool link FIXME](https://projectara-git.linaro.org/marvell-flashtool.git) git repository and change into the directory:
 ```
-git clone ssh://git@projectara-git.linaro.org/marvell-flashtool.git
+git clone ssh://git@projectara-git.linaro.org/marvell-flashtool.git helium
 cd marvell-flashtool
 ```
 Download the following files onto the directory:
 [https://builds.96boards.org/releases/helium/linaro/binaries/latest](https://builds.96boards.org/releases/helium/linaro/binaries/latest)
-  - uboot.bin
+  - uboot.bin link FIXME
 
-Move any existing u-boot-ap-module.bin, and rename uboot.bin u-boot-ap-module.bin.
-```
-mv u-boot-ap-module.bin u-boot-ap-module.bin.orig
-mv uboot.bin u-boot-ap-module.bin
-```
-Now you need to build and load the wtptp kernel module:
-```
-cd driver
-make ARCH-x86
-sudo insmod wtptp.ko
-cd ..
-```
 To flash u-boot to the Helium run:
 ```
-sudo ./swdl_linux -D u-boot-ap-module.blf
+sudo ./flash.sh <path to u-boot.bin>
 ```
 When prompted to connect, power on the board by connecting the power supply to the barrel jack.  If there is no jumper on link 1-2 of J15, then you may also have to press the power button near the barrel jack to get the Helium board to start up.
 
