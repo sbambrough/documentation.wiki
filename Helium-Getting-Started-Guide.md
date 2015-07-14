@@ -264,8 +264,13 @@ There are multiple USB ports on the Helium board:
 - Two Type A USB 2.0 host ports on the front edge of the board
 - One USB 2.0 host port on the high-speed expansion bus
 
-### UART Ports <a name="section-43"></a>  NEEDS REVIEW
-In Debian, the two 96Boards expansion IO UART serial ports will appear as `/dev/ttyAMA2` and `/dev/ttyAMA3` and are configured at 9600 baud by default. Note that /dev/ttyAMA3 requires an updated build from the daily snapshots. 
+### UART Ports <a name="section-43"></a>
+The 96Boards UARTs are mapped as follows. They are configured at 9600 baud by default. The kernel console defaults to /dev/ttyS3.
+
+* Debug 2x2 2mm header UART - /dev/ttyS0
+* Bluetooth UART - /dev/ttyS1
+* LS Expansion UART0 - /dev/ttyS2
+* LS Expansion UART1 - /dev/ttyS3
 
 Note that the LS expansion port I/O pins on the 96Boards 2mm header, including the UART signals, are at 1.8V levels. 
 
