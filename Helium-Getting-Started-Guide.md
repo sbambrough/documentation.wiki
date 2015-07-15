@@ -33,7 +33,7 @@ A standard monitor or TV supporting 720p resolution is required. The keyboard an
 -->
 
 ### Powering up the Board
-Link 1-2 causes Helium to auto-power up when power is applied. The other two links should be not fitted (open). If Link 1-2 is not installed then the back edge push button switch near the power jack is used to power on the Helium board.
+Link 1-2 causes Helium to auto-power up when power is applied. Links 3-4 should be not fitted (open). If Link 1-2 is not installed then the back edge push button switch near the power jack is used to power on the Helium board.
 
 <!---
 Please refer to the Hardware User Guide (Chapter 1. Settings Jumper) for more information on board link options.
@@ -149,7 +149,7 @@ Uncompress the *.img.gz files using your operating system file manager, or with 
 ```
 $ gunzip [filename].img.gz
 ```
-Install Link 5-6 on the Helium board. This tells the bootloader to start up in fastboot mode.
+The bootloader will enter fastboot automatically when a USB connection is detected during boot. 
 
 Power on the Helium board and verify communications from the Linux PC:
 ```
@@ -164,7 +164,10 @@ $ sudo fastboot flash boot boot.emmc.img
 $ sudo fastboot flash dtb pxa1928-helium.dtb
 $ sudo fastboot flash userdata helium-jessie_developer_*.emmc.img
 ```
-When flashing is completed power down the Helium, remove Link 5-6 and power up the Helium. You may now use the Debian operating system.
+When flashing is completed, continue the boot with:
+```
+$ sudo fastboot continue
+```
 
 Please read the Hardware notes and the Known Issues later in this document before using the OS.
 
@@ -196,11 +199,16 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="1286", ATTR{idProduct}=="8165", MODE="0600", 
 
 ### Installing a Bootloader <a name="section-32"></a>
 
+If fastboot is functioning, then fastboot can be used to update the bootloader.
+```
+$ sudo fastboot flash bootloader u-boot.bin
+```
+
 For most users a board can be “recovered” from a software failure by reloading the operating system using the instructions provided above. However, if the primary bootloader in the eMMC flash memory has been corrupted then the bootloader will need to be re-installed. This section describes how to reinstall the primary bootloader. 
 
 **Set Board Link options**
 
-For flashing the bootloader (u-boot), a jumper must be installed on link 3-4 of J15 and the link 5-6 of J15 must be open (no jumper).
+For flashing the bootloader (u-boot) with the Marvell flashing tool, a jumper must be installed on link 3-4 of J15.
 
 Name | Link | State
 ---- | ---- | -----
@@ -210,7 +218,7 @@ GPIO_8 | Link 5-6 | open
 
 Link 1-2 causes Helium to auto-power up when power the power connector is inserted into the barrel jack.  If link 1-2 is not closed, it will be necessary to power press the power button on the long side of the board near the barrel jack to get the board to boot.  
 
-Link 3-4 causes the Helium SoC internal ROM to start up in at a special "install bootloader" mode which will install a supplied bootloader from the microUSB OTG port into eMMC.
+Link 3-4 causes the PXA1928 SoC internal ROM to start up in bootROM USB download mode which will allow installing a supplied bootloader over the microUSB OTG port into eMMC.
 
 Connect a standard microUSB to USB connector between the Helium microUSB port and your Linux PC.
 
