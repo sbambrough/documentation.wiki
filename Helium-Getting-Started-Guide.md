@@ -229,9 +229,8 @@ Extract marvell-flashtool.tgz or clone the [flashing tool link FIXME](https://pr
 git clone ssh://git@projectara-git.linaro.org/marvell-flashtool.git helium
 cd marvell-flashtool
 ```
-Download the following files onto the directory:
-[https://builds.96boards.org/releases/helium/linaro/binaries/latest](https://builds.96boards.org/releases/helium/linaro/binaries/latest)
-  - uboot.bin link FIXME
+Download the following file:
+  - [uboot.bin](http://builds.96boards.org/snapshots/helium/linaro/u-boot/latest/u-boot.bin)
 
 To flash u-boot to the Helium run:
 ```
