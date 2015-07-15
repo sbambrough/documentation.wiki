@@ -39,7 +39,7 @@ Link 1-2 causes Helium to auto-power up when power is applied. Links 3-4 should 
 Please refer to the Hardware User Guide (Chapter 1. Settings Jumper) for more information on board link options.
 -->
 
-A few seconds after applying power the right hand green User LED0 will start flashing once per second. The next User LED1 is used as a disk indicator showing access to the on-board eMMC flash memory. <!--- The startup console messages will then appear on the connected HDMI screen. -->
+FIXME A few seconds after applying power the right hand green User LED0 will start flashing once per second. The next User LED1 is used as a disk indicator showing access to the on-board eMMC flash memory. <!--- The startup console messages will then appear on the connected HDMI screen. -->
 
 ### Wired Network
 You can connect to a wired network by using a USB Ethernet adapter. Network is automatically configured using DHCP if the USB Ethernet adapter is present.
@@ -103,7 +103,7 @@ The default user name is "linaro" and the default password for user linaro is "l
 
 The Helium board does not support a battery powered RTC. System time will be obtained from the network if available. If you are not connecting to a network you will need to manually set the date and time on each power up.
 
-**5. System and User LEDS**
+**5. System and User LEDS FIXME** 
 
 Each board led has a directory in /sys/class/leds. By default the LEDs use the following triggers:
 
@@ -141,7 +141,7 @@ Once fastboot is installed on the Linux PC proceed as follows:
 
 Download the following files from:<br/>
 [http://builds.96boards.org/snapshots/helium/linaro/debian/latest](http://builds.96boards.org/snapshots/helium/linaro/debian/latest)
-  - pxa-1928-helium.dtb
+  - pxa1928-helium.dtb
   - boot.emmc.img.gz
   - helium-jessie_developer_<date>-n.emmc.img.gz
 
@@ -214,7 +214,7 @@ Name | Link | State
 ---- | ---- | -----
 Auto Power up | Link 1-2 | open or closed
 Boot Select | Link 3-4 | closed
-GPIO_8 | Link 5-6 | open
+GPIO_8 | Link 5-6 | open or closed
 
 Link 1-2 causes Helium to auto-power up when power the power connector is inserted into the barrel jack.  If link 1-2 is not closed, it will be necessary to power press the power button on the long side of the board near the barrel jack to get the board to boot.  
 
@@ -275,10 +275,12 @@ There are multiple USB ports on the Helium board:
 ### UART Ports <a name="section-43"></a>
 The 96Boards UARTs are mapped as follows. They are configured at 9600 baud by default. The kernel console defaults to /dev/ttyS3.
 
-* Debug 2x2 2mm header UART - /dev/ttyS0
-* Bluetooth UART - /dev/ttyS1
-* LS Expansion UART0 - /dev/ttyS2
-* LS Expansion UART1 - /dev/ttyS3
+| Board UART location | Linux tty device |
+| ---- | ---- |
+| Debug 2x2 2mm header UART | /dev/ttyS0 |
+| Bluetooth UART | /dev/ttyS1 |
+| LS Expansion UART0 | /dev/ttyS2 |
+| LS Expansion UART1 | /dev/ttyS3 |
 
 Note that the LS expansion port I/O pins on the 96Boards 2mm header, including the UART signals, are at 1.8V levels. 
 
@@ -330,7 +332,7 @@ To build the kernel:
 ```
 $ cd linux
 $ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- pxa1928_defconfig 
-$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(getconf _NPROCESSORS_ONLN) Image modules
+$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j$(getconf _NPROCESSORS_ONLN) Image dtb modules
 ```
 
 Note: if you make ANY of your own changes to the tagged tree your built kernel will be named 4.1.0-linaro-helium+ (use `uname -a` to see the kernel name). This means that the installed kernel modules in /lib/modules will not work correctly unless you install a new set of kernel modules in /lib/modules from your kernel build.
