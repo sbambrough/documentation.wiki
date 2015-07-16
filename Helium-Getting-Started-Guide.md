@@ -223,26 +223,29 @@ Link 1-2 causes Helium to auto-power up when power the power connector is insert
 
 Link 3-4 causes the PXA1928 SoC internal ROM to start up in bootROM USB download mode which will allow installing a supplied bootloader over the microUSB OTG port into eMMC.
 
-Connect a standard microUSB to USB connector between the Helium microUSB port and your Linux PC.
+Prepare a standard microUSB to USB connector between the Helium microUSB port and your Linux PC but do not plug it in yet. 
 
 **Preparing the Flash Tool**
 
 Once you have obtained marvell-flashtool.tgz from Marvell then do the following on your local system:
 ```
-tar -xzf marvell-flashtool.tgz
-cd marvell-flashtool
+$ tar -xzf marvell-flashtool.tgz
+$ cd marvell-flashtool
 ```
 Download the following file:
   - [uboot.bin](http://builds.96boards.org/snapshots/helium/linaro/u-boot/latest/u-boot.bin)
 
 To flash u-boot to the Helium run:
 ```
-sudo ./flash.sh <path to u-boot.bin>
+$ sudo ./flash.sh <path to u-boot.bin>
 ```
-
+If you get an "expect: not found" error then install the expect package:
+```
+$ sudo apt-get install expect
+```
 Note if this does not work you will need to review the README file in the directory and follow the manual steps, including building the kernel module. Please contact Marvell support if you require assistance. 
 
-When prompted to connect, power on the board by connecting the power supply to the barrel jack.  If there is no jumper on link 1-2 of J15, then you may also have to press the power button near the barrel jack to get the Helium board to start up.
+When prompted to connect, power on the board by connecting the power supply to the barrel jack.  If there is no jumper on link 1-2 of J15, then you may also have to press the power button near the barrel jack to get the Helium board to start up. Then plug the microUSB end of the cable into the Helium port next to the HDMI port and the USB Type A plug into your PC. 
 
 The script will automatically install the bootloader.  Once this has been completed the bootloader has been installed into eMMC.<br/>Power off the Helium board by disconnecting the power supply from the barrel jack.
 
