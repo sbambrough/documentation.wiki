@@ -41,7 +41,7 @@ Link 1-2 causes Helium to auto-power up when power is applied. Links 3-4 should 
 Please refer to the Hardware User Guide (Chapter 1. Settings Jumper) for more information on board link options.
 -->
 
-To use the Helium board without HDMI you will need to connect to a UART. The console comes up to UART1 on the Low Speed Expansion Connector. A small mezzanine UART-USB card is available to enable direct connection to a PC. Be careful to install the board the right way round (the microUSB port should be pointing to the back of the card (the same side as the power supply barrel jack). 
+To use the Helium board without HDMI you will need to connect to a UART. The console comes up to UART1 on the Low Speed Expansion Connector. A small mezzanine UART-USB card is available to enable direct connection to a PC. Be careful to install the board the right way round - the microUSB port should be pointing to the back of the Helium board (the same side as the power supply barrel jack). 
 Connect the UART-USB card microUSB port FIXME A few seconds after applying power the right hand green User LED0 will start flashing once per second. The next User LED1 is used as a disk indicator showing access to the on-board eMMC flash memory. <!--- The startup console messages will then appear on the connected HDMI screen. -->
 
 ### Wired Network
