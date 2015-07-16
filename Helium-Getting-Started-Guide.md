@@ -293,9 +293,8 @@ The following are known software issues on the current release.
   - HDMI and Expansion bus audio. At present only Bluetooth audio is supported.
 2. **Unique Serial ID**<br/>Support for a unique serial id is missing in u-boot.  This causes the fastboot devices to return "????????????".
 3. **Apple Bluetooth Keyboards/Mice/Trackpads do not work**<br/>This is under current investigation. 
-4. **1.8V Expansion bus power rail**<br/>This is not enabled in the 15.05 release. This has been fixed in the daily Snapshot builds and will be implemented in the next release. 
-5. **Need better UMS support**<br/>Need to allow for setting fs-types for better ums support.  Can't mount with usb mass storage gadget. 
-6. **TFTP is broken**<br/>Ethernet gadget is detected but timeout with ERROR: The remote end did not respond in time.
+4. **Need better UMS support**<br/>Need to allow for setting fs-types for better ums support.  Can't mount with usb mass storage gadget. 
+5. **TFTP is broken**<br/>Ethernet gadget is detected but timeout with ERROR: The remote end did not respond in time.
 
 **Reporting New Issues**
 
