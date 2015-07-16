@@ -161,7 +161,7 @@ $ sudo fastboot devices
 ```
 Then install the update using the downloaded files:
 
-Note: The small files will download very quickly, the larger system file will take much longer due to its size.
+Note: The small files will download very quickly, the larger system file will take much longer (several minutes) due to its size.
 ```
 $ sudo fastboot flash boot boot.emmc.img
 $ sudo fastboot flash dtb pxa1928-helium.dtb
