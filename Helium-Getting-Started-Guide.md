@@ -207,7 +207,7 @@ If fastboot is functioning, then fastboot can be used to update the bootloader.
 $ sudo fastboot flash bootloader u-boot.bin
 ```
 
-For most users a board can be “recovered” from a software failure by reloading the operating system using the instructions provided above. However, if the primary bootloader in the eMMC flash memory has been corrupted then the bootloader will need to be re-installed. This requires a proprietary flashing tool only available from Marvell. Please contact your Marvell support for the tool. This section describes how to reinstall the primary bootloader. 
+For most users a board can be “recovered” from a software failure by reloading the operating system using the instructions provided above. However, if the primary bootloader in the eMMC flash memory has been corrupted then the bootloader will need to be re-installed. This requires a proprietary flashing tool presently only available from Marvell. Please contact your Marvell local support for the tool which will be supplied as a single file: marvell-flashtool.tgz. This section describes how to reinstall the primary bootloader. 
 
 **Set Board Link options**
 
@@ -227,7 +227,7 @@ Connect a standard microUSB to USB connector between the Helium microUSB port an
 
 **Preparing the Flash Tool**
 
-At present due to licensing reasons you will need to request the Flash Tool from your Marvell contact. Once you have  marvell-flashtool.tgz then do the following on your local system:
+Once you have obtained marvell-flashtool.tgz from Marvell then do the following on your local system:
 ```
 tar -xzf marvell-flashtool.tgz
 cd marvell-flashtool
@@ -239,6 +239,9 @@ To flash u-boot to the Helium run:
 ```
 sudo ./flash.sh <path to u-boot.bin>
 ```
+
+Note if this does not work you will need to review the README file in the directory and follow the manual steps, including building the kernel module. Please contact Marvell support if you require assistance. 
+
 When prompted to connect, power on the board by connecting the power supply to the barrel jack.  If there is no jumper on link 1-2 of J15, then you may also have to press the power button near the barrel jack to get the Helium board to start up.
 
 The script will automatically install the bootloader.  Once this has been completed the bootloader has been installed into eMMC.<br/>Power off the Helium board by disconnecting the power supply from the barrel jack.
