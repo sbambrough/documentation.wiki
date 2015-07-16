@@ -19,7 +19,7 @@ To get started you will need a power supply, a USB ethernet adapter and a USB ke
 
 **IMPORTANT NOTES**
 
-- At present the following interfaces are not supported. A future software update will introduce support for these devices
+At present the following interfaces are not supported. A future software update will introduce support for these devices
 - HDMI port
 - WiFi and Bluetooth
 - microSD card
