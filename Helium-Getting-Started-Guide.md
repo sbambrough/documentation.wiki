@@ -203,6 +203,10 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="1286", ATTR{idProduct}=="8165", MODE="0600", 
 ### Installing a Bootloader <a name="section-32"></a>
 
 If fastboot is functioning, then fastboot can be used to update the bootloader.
+Download the following file:
+  - [uboot.bin](http://builds.96boards.org/snapshots/helium/linaro/u-boot/latest/u-boot.bin)
+
+Then update the Bootloader:
 ```
 $ sudo fastboot flash bootloader u-boot.bin
 ```
@@ -232,10 +236,8 @@ Once you have obtained marvell-flashtool.tgz from Marvell then do the following 
 $ tar -xzf marvell-flashtool.tgz
 $ cd marvell-flashtool
 ```
-Download the following file:
-  - [uboot.bin](http://builds.96boards.org/snapshots/helium/linaro/u-boot/latest/u-boot.bin)
 
-To flash u-boot to the Helium run:
+To flash u-boot (u-boot.bin downloaded as above) to the Helium run:
 ```
 $ sudo ./flash.sh <path to u-boot.bin>
 ```
