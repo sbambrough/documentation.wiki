@@ -19,8 +19,10 @@ To get started you will need a power supply, a USB ethernet adapter and a USB ke
 
 **IMPORTANT NOTES**
 
-- At present the HDMI display is not supported. A future software update will introduce support for the HDMI display.
-- At present the Wifi interface is not supported. A future software update will introduce support for Wifi.
+- At present the following interfaces are not supported. A future software update will introduce support for these devices
+- HDMI port
+- WiFi and Bluetooth
+- microSD card
 
 ### Power Supply
 The Helium board requires an external power supply providing 12V at 2A. (The board will also work with 9V or 15V power supplies). It is not possible to power the board from a USB power supply because the board can use more power than is available from a standard USB power supply.  The Helium board uses a standard DC barrel jack with a 1.7mm barrel, center pin positive. An adapter cable is required to use power supplies with 2.1mm barrel jacks.
