@@ -227,7 +227,7 @@ Connect a standard microUSB to USB connector between the Helium microUSB port an
 
 **Preparing the Flash Tool**
 
-Extract marvell-flashtool.tgz and change into the directory:
+At present due to licensing reasons you will need to request the Flash Tool from your Marvell contact. Once you have  marvell-flashtool.tgz then do the following on your local system:
 ```
 tar -xzf marvell-flashtool.tgz
 cd marvell-flashtool
