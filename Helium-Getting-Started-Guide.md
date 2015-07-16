@@ -106,7 +106,7 @@ The default user name is "linaro" and the default password for user linaro is "l
 
 The Helium board does not support a battery powered RTC. System time will be obtained from the network if available. If you are not connecting to a network you will need to manually set the date and time on each power up.
 
-**5. System and User LEDS FIXME** 
+**5. System and User LEDS** 
 
 Each board led has a directory in /sys/class/leds. By default the LEDs use the following triggers:
 
@@ -207,7 +207,7 @@ If fastboot is functioning, then fastboot can be used to update the bootloader.
 $ sudo fastboot flash bootloader u-boot.bin
 ```
 
-For most users a board can be “recovered” from a software failure by reloading the operating system using the instructions provided above. However, if the primary bootloader in the eMMC flash memory has been corrupted then the bootloader will need to be re-installed. This section describes how to reinstall the primary bootloader. 
+For most users a board can be “recovered” from a software failure by reloading the operating system using the instructions provided above. However, if the primary bootloader in the eMMC flash memory has been corrupted then the bootloader will need to be re-installed. This requires a proprietary flashing tool only available from Marvell. Please contact your Marvell support for the tool. This section describes how to reinstall the primary bootloader. 
 
 **Set Board Link options**
 
@@ -227,9 +227,9 @@ Connect a standard microUSB to USB connector between the Helium microUSB port an
 
 **Preparing the Flash Tool**
 
-Extract marvell-flashtool.tgz or clone the [flashing tool link FIXME](https://projectara-git.linaro.org/marvell-flashtool.git) git repository and change into the directory:
+Extract marvell-flashtool.tgz and change into the directory:
 ```
-git clone ssh://git@projectara-git.linaro.org/marvell-flashtool.git helium
+tar -xzf marvell-flashtool.tgz
 cd marvell-flashtool
 ```
 Download the following file:
