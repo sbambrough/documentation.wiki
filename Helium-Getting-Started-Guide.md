@@ -19,7 +19,7 @@ To get started you will need a power supply, a USB ethernet adapter and a USB ke
 
 **IMPORTANT NOTES**
 
-At present the following interfaces are not supported. A future software update will introduce support for these devices
+At present the following interfaces are not supported. A future software update will introduce support for these devices:
 - HDMI port
 - WiFi and Bluetooth
 - microSD card
@@ -43,7 +43,7 @@ Please refer to the Hardware User Guide (Chapter 1. Settings Jumper) for more in
 
 To use the Helium board without HDMI you will need to connect to a UART. The console comes up to UART1 on the Low Speed Expansion Connector. A small mezzanine UART-USB card is available to enable direct connection to a PC. Be careful to install the board the right way round - the microUSB port should be pointing to the back of the Helium board (the same side as the power supply barrel jack). Alternatively you can use an FTDI cable configured for 1.8V operation terminated in wires and directly connect the UART Tx, Rx and GND wires to pins 1, 11 and 13 on the 96Boards low speed expansion header. 
 
-Connect the UART-USB card microUSB port or FTDI cable to your PC and start up a terminal program (e.g. minicom). Configure the PC tty port to be 115200 baud 8 bits 1 stop bit no parity. About 10 seconds after applying power the right hand green User LED0 will start flashing about once per second. The next User LED1 is used as a disk indicator showing access to the on-board eMMC flash memory. Startup console messages will appear on the minicom terminal until the root login prompt is shown. 
+Connect the UART-USB card microUSB port or FTDI cable to your PC and start up a terminal program (e.g. minicom). Configure the PC serial port to be 115200 baud, 8 data bits, 1 stop bit, and no parity bit. About 10 seconds after applying power the right hand green User LED0 will start flashing about once per second. The next User LED1 is used as a disk indicator showing access to the on-board eMMC flash memory. Startup console messages will appear on the minicom terminal until the root login prompt is shown. 
 
 ### Wired Network
 You can connect to a wired network by using a USB Ethernet adapter. Network is automatically configured using DHCP if the USB Ethernet adapter is present.
@@ -135,7 +135,7 @@ $
 ## 2. Updating Debian on the Helium <a name="section-2"></a>
 
 Updates to 96Boards supported operating systems will be made available from time to time at:<br/> 
-[http://builds.96boards.org/snapshots/helium/linaro/debian](http://builds.96boards.org/snapshots/helium/linaro/debian)
+<a href="http://builds.96boards.org/snapshots/helium/linaro/debian" target="_blank">http://builds.96boards.org/snapshots/helium/linaro/debian</a>
 
 **IMPORTANT NOTE:**<br/>The installation process will overwrite all contents of the eMMC memory. This will remove all installed software and all user files. Before updating the OS make sure that you have saved any user files or data that you want to keep onto a USB memory stick or other storage device. 
 
@@ -144,7 +144,7 @@ To install updates you will need a Linux PC with fastboot support. For informati
 Once fastboot is installed on the Linux PC proceed as follows:
 
 Download the following files from:<br/>
-[http://builds.96boards.org/snapshots/helium/linaro/debian/latest](http://builds.96boards.org/snapshots/helium/linaro/debian/latest)
+<a href="http://builds.96boards.org/snapshots/helium/linaro/debian/latest" target="_blank">http://builds.96boards.org/snapshots/helium/linaro/debian/latest</a>
   - pxa1928-helium.dtb
   - boot.emmc.img.gz
   - helium-jessie_developer_<date>-n.emmc.img.gz
