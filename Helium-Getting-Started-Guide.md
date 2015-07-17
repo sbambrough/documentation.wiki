@@ -137,7 +137,7 @@ $
 Updates to 96Boards supported operating systems will be made available from time to time at:<br/> 
 [http://builds.96boards.org/snapshots/helium/linaro/debian](http://builds.96boards.org/snapshots/helium/linaro/debian)
 
-**IMPORTANT NOTE:**<br/>The installation process will overwrite all contents of the eMMC memory. This will remove all installed software and all user files. Before updating the OS make sure that you have saved any user files or data that you want to keep onto an SD Card or USB memory stick etc.
+**IMPORTANT NOTE:**<br/>The installation process will overwrite all contents of the eMMC memory. This will remove all installed software and all user files. Before updating the OS make sure that you have saved any user files or data that you want to keep onto a USB memory stick or other storage device. 
 
 To install updates you will need a Linux PC with fastboot support. For information on installing and setting up fastboot on your Linux PC see [Section 3: Board Recovery - Installing Fastboot on your Linux PC](#section-31) below.
 
