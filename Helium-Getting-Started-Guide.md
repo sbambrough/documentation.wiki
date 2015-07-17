@@ -307,6 +307,7 @@ The following are known software issues on the current release.
 3. **Need better UMS support**<br/>Need to allow for setting fs-types for better ums support.  Can't mount with usb mass storage gadget. 
 4. **TFTP is broken**<br/>Ethernet gadget is detected but timeout with ERROR: The remote end did not respond in time.
 
+<!---
 **Reporting New Issues**
 
 To report new issues with the Helium please use the <a href="https://bugs.96boards.org/" target="_blank">96Boards Bug Tracker</a>.
@@ -314,6 +315,7 @@ To report new issues with the Helium please use the <a href="https://bugs.96boar
 To view the open bugs, click <a href="https://bugs.96boards.org/buglist.cgi?bug_status=__open__&list_id=144&order=Importance&product=Helium&query_format=specific" target="_blank">here</a>.  Alternatively go to the <a href="https://bugs.96boards.org/" target="_blank">site</a>, click on the Search menu item, select Helium in the product dropdown list and click the search button.
 
 To add a new bug, click <a href="https://bugs.96boards.org/enter_bug.cgi?product=Helium" target="_blank">here</a> and fill in the form.  Alternatively go to the site <a href="https://bugs.96boards.org/" target="_blank">site</a>, click on the New menu item, then click on Consumer Edition Boards, then click on Helium, and finally fill in the form.
+-->
 
 ## 6. Building Software from Source Code <a name="section-6"></a>
 
@@ -367,4 +369,5 @@ Number  Start (sector)    End (sector)  Size       Code  Name
 ```
 Table 1: Helium Partitions
 
-Note<sup>1</sup>: Kernel build image: `arch/arm64/boot/Image`<br/>Note<sup>2</sup>: DTB: `arch/arm64/boot/dts/marvell/pxa1928-helium.dtb`
+Note<sup>1</sup>: Kernel build image: `arch/arm64/boot/Image`<br/>
+Note<sup>2</sup>: DTB: `arch/arm64/boot/dts/marvell/pxa1928-helium.dtb`
