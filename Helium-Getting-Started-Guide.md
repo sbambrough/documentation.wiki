@@ -269,8 +269,8 @@ Your bootloader has been successfully installed and you are now ready to install
 ## 4. Hardware Notes <a name="section-4"></a>
 
 ### Schematics and Helium Board Hardware User Guide
-- [Schematics](https://www.96boards.org/helium-schematics)  NEEDS REVIEW, need link
-- Hardware User Guide is not available.
+- Schematics - Please contact Linaro or Marvell for schematics prior to the ArmadaBoard 28 release
+- Hardware User Guide is not yet available
 
 ### HDMI Port <a name="section-41"></a>
 At present the HDMI port is not supported.  We expect a future software update to support EDID and setting of alternate video modes for the display.
@@ -300,12 +300,13 @@ The following are known software issues on the current release.
 
 1. **Not Yet Supported**
   - SD card slot support.  Support for the SD card slot available in u-boot, but not in Linux 4.1.
-  - HDMI video displays.  Console access only available via serial terminal or SSH.
-  - HDMI and Expansion bus audio. At present only Bluetooth audio is supported.
-2. **Unique Serial ID**<br/>Support for a unique serial id is missing in u-boot.  This causes the fastboot devices to return "????????????".
-3. **Apple Bluetooth Keyboards/Mice/Trackpads do not work**<br/>This is under current investigation. 
-4. **Need better UMS support**<br/>Need to allow for setting fs-types for better ums support.  Can't mount with usb mass storage gadget. 
-5. **TFTP is broken**<br/>Ethernet gadget is detected but timeout with ERROR: The remote end did not respond in time.
+  - HDMI video displays.  Console access is only available via serial terminal or SSH.
+  - HDMI and Expansion bus audio.
+  - WiFi & Bluetooth wireless interfaces.
+
+2. **Unique Serial ID**<br/>Support for a serial id is missing in u-boot.  This causes the fastboot devices command to return "????????????".
+3. **Need better UMS support**<br/>Need to allow for setting fs-types for better ums support.  Can't mount with usb mass storage gadget. 
+4. **TFTP is broken**<br/>Ethernet gadget is detected but timeout with ERROR: The remote end did not respond in time.
 
 **Reporting New Issues**
 
