@@ -291,7 +291,7 @@ There are multiple USB ports on the Helium board:
 - One USB 2.0 host port on the high-speed expansion bus
 
 ### UART Ports <a name="section-43"></a>
-The 96Boards UARTs are mapped as follows. They are configured at 9600 baud by default. The kernel console defaults to /dev/ttyS3.
+The 96Boards UARTs are mapped as follows. They are configured at 115200 baud by default. The kernel console defaults to /dev/ttyS3.
 
 | Board UART location | Linux tty device |
 | ---- | ---- |
