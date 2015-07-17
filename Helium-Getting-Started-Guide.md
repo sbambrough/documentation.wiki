@@ -307,13 +307,16 @@ Note that the LS expansion port I/O pins on the 96Boards 2mm header, including t
 The following are known software issues on the current release.
 
 1. **Not Yet Supported**
-  - SD card slot support.  Support for the SD card slot available in u-boot, but not in Linux 4.1.
-  - HDMI video displays.  Console access is only available via serial terminal or SSH.
-  - HDMI and Expansion bus audio.
-  - WiFi & Bluetooth wireless interfaces.
-2. **Unique Serial ID**<br/>Support for a serial id is missing in u-boot.  This causes the fastboot devices command to return "????????????".
-3. **Need better UMS support**<br/>Need to allow for setting fs-types for better ums support.  Can't mount with usb mass storage gadget. 
-4. **TFTP is broken**<br/>Ethernet gadget is detected but timeout with ERROR: The remote end did not respond in time.
+    - SD card slot support.  Support for the SD card slot available in u-boot, but not in Linux 4.1.
+    - HDMI video displays.  Console access is only available via serial terminal or SSH.
+    - HDMI and Expansion bus audio.
+    - WiFi & Bluetooth wireless interfaces.
+2. **Unique Serial ID**<br/>
+Support for a serial id is missing in u-boot.  This causes the fastboot devices command to return "????????????".
+3. **Need better UMS support**<br/>
+Need to allow for setting fs-types for better ums support.  Can't mount with usb mass storage gadget. 
+4. **TFTP is broken**<br/>
+Ethernet gadget is detected but timeout with ERROR: The remote end did not respond in time.
 
 <!---
 **Reporting New Issues**
