@@ -115,10 +115,10 @@ LED | Trigger
 --- | -------
 wifi_active | phy0tx
 bt_active | hci0tx
-led_user1 | heartbeat
-led_user2 | mmc0 disk access
-led_user3 | mmc1 disk access (not used)
-led_user4 | CPU core 0 active (not used)
+user_led1 | heartbeat
+user_led2 | mmc0 disk access
+user_led3 | mmc1 disk access (not used)
+user_led4 | CPU core 0 active (not used)
 
 To change a user LED you can do the following as a root user:
 ```
