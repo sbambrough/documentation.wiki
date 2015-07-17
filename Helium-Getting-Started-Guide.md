@@ -6,17 +6,17 @@ This document describes how to get started with the Helium 96Board community dev
 
 **The following information is provided in these release notes:**
 
-1. [Using the Helium Board](#section-1)<br/>
+1. [Using the Helium Board](#section-1) <br/>
 Information on using the Helium board and the Debian 8.0 ("Jessie") OS software on the Helium board.
-2. [Updating Debian on the Helium](#section-2)<br/>
+2. [Updating Debian on the Helium](#section-2) <br/>
 Information on updating Debian 8.0 on the Helium board.
-3. [Board Recovery](#section-3)<br/>
+3. [Board Recovery](#section-3) <br/>
 Information on board recovery and loading a bootloader onto the Helium board.
 4. [Hardware notes](#section-4)
 5. [Known Issues](#section-5)
-6. [Building Software from Source Code](#section-6)<br/>
+6. [Building Software from Source Code](#section-6) <br/>
 Information on building software for the Helium board from source code.
-7. [Appendices](#appendix-1)<br/>
+7. [Appendices](#appendix-1) <br/>
 Information on the partition table used on Helium and the contents of the boot partition.
 
 ## 1. Using the Helium Board <a name="section-1"></a>
