@@ -336,7 +336,8 @@ The Helium kernel sources for now are located at: [https://git.linaro.org/people
 
 To build a kernel, make sure you have an AArch64 cross-toolchain installed on your linux computer, and configured to cross compile to ARMv8 code. For example, Linaro GCC 4.9:
 ```
-$ wget http://releases.linaro.org/15.02/components/toolchain/binaries/aarch64-linux-gnu/gcc-linaro-4.9-2015.02-3-x86_64_aarch64-linux-gnu.tar.xz
+$ wget http://releases.linaro.org/15.02/components/toolchain/binaries/aarch64-linux-gnu/\
+>  gcc-linaro-4.9-2015.02-3-x86_64_aarch64-linux-gnu.tar.xz
 $ mkdir ~/arm64-tc/bin
 $ tar --strip-components=1 -C ~/arm64-tc/bin -xf gcc-linaro-4.9-2015.02-3-x86_64_aarch64-linux-gnu.tar.xz
 $ export PATH=~/arm64-tc/bin:$PATH
