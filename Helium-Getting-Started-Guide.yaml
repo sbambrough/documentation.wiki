@@ -10,5 +10,6 @@ header-includes:
 	- \fancyfoot{}
 	- \fancyfoot[LE,RO]{\textcopyright\space 2015 Linaro Inc}
 	- \fancyfoot[LO,RE]{Page \thepage\space}
-abstract: This is the Getting Started Guide for the Helium 96Board.  It describes how to use the Helium board, update the operating system on the board, and recover the board should things go awry when using it.  It also contains notes regarding the hardware, known issues at the time of publishing this document, as well as information on how to build the key software components for the Helium board.\newpage
+abstract: This is the Getting Started Guide for the Helium consumer edition 96Board.  It describes how to use the Helium board, update the operating system on the board, and recover the board should things go awry when using it.  It also contains notes regarding the hardware, known issues at the time of publishing this document, as well as information on how to build the key software components for the Helium board.\newpage
+
 ---
