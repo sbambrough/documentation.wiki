@@ -19,6 +19,8 @@ Information on building software for the Helium board from source code.
 7. [Appendices](#appendix-1) <br/>
 Information on the partition table used on Helium and the contents of the boot partition.
 
+---
+
 ## 1. Using the Helium Board <a name="section-1"></a>
 To get started you will need a power supply, a USB ethernet adapter and a USB keyboard and mouse. 
 
@@ -32,7 +34,7 @@ At present the following interfaces are not supported. A future software update 
 ### Power Supply
 The Helium board requires an external power supply providing 12V at 2A. (The board will also work with 9V or 15V power supplies). It is not possible to power the board from a USB power supply because the board can use more power than is available from a standard USB power supply.  The Helium board uses a standard DC barrel jack with a 1.7mm barrel, center pin positive. An adapter cable is required to use power supplies with 2.1mm barrel jacks.
 
-Suggested power solutions and adapters can be found <a href="https://www.96boards.org/products/accessories/power/" target="_blank">here</a>.
+Suggested power solutions and adapters can be found [here](https://www.96boards.org/products/accessories/power/).
 
 <!---
 ### Monitor, Keyboard and Mouse
@@ -140,7 +142,7 @@ $
 ## 2. Updating Debian on the Helium <a name="section-2"></a>
 
 Updates to 96Boards supported operating systems will be made available from time to time at:<br/> 
-<a href="http://builds.96boards.org/snapshots/helium/linaro/debian" target="_blank">http://builds.96boards.org/snapshots/helium/linaro/debian</a>
+[http://builds.96boards.org/snapshots/helium/linaro/debian](http://builds.96boards.org/snapshots/helium/linaro/debian)
 
 **IMPORTANT NOTE:**<br/>The installation process will overwrite all contents of the eMMC memory. This will remove all installed software and all user files. Before updating the OS make sure that you have saved any user files or data that you want to keep onto a USB memory stick or other storage device. 
 
@@ -149,7 +151,8 @@ To install updates you will need a Linux PC with fastboot support. For informati
 Once fastboot is installed on the Linux PC proceed as follows:
 
 Download the following files from:<br/>
-<a href="http://builds.96boards.org/snapshots/helium/linaro/debian/latest" target="_blank">http://builds.96boards.org/snapshots/helium/linaro/debian/latest</a>
+[http://builds.96boards.org/snapshots/helium/linaro/debian/latest](http://builds.96boards.org/snapshots/helium/linaro/debian/latest)
+
   - pxa1928-helium.dtb
   - boot.emmc.img.gz
   - helium-jessie_developer_<date>-n.emmc.img.gz
@@ -315,11 +318,11 @@ The following are known software issues on the current release.
 <!---
 **Reporting New Issues**
 
-To report new issues with the Helium please use the <a href="https://bugs.96boards.org/" target="_blank">96Boards Bug Tracker</a>.
+To report new issues with the Helium please use the [96Boards Bug Tracker](https://bugs.96boards.org/).
 
-To view the open bugs, click <a href="https://bugs.96boards.org/buglist.cgi?bug_status=__open__&list_id=144&order=Importance&product=Helium&query_format=specific" target="_blank">here</a>.  Alternatively go to the <a href="https://bugs.96boards.org/" target="_blank">site</a>, click on the Search menu item, select Helium in the product dropdown list and click the search button.
+To view the open bugs, click [here](https://bugs.96boards.org/buglist.cgi?bug_status=__open__&list_id=144&order=Importance&product=Helium&query_format=specific).  Alternatively go to the [site])(https://bugs.96boards.org/), click on the Search menu item, select Helium in the product dropdown list and click the search button.
 
-To add a new bug, click <a href="https://bugs.96boards.org/enter_bug.cgi?product=Helium" target="_blank">here</a> and fill in the form.  Alternatively go to the site <a href="https://bugs.96boards.org/" target="_blank">site</a>, click on the New menu item, then click on Consumer Edition Boards, then click on Helium, and finally fill in the form.
+To add a new bug, click [here](https://bugs.96boards.org/enter_bug.cgi?product=Helium) and fill in the form.  Alternatively go to the [site](https://bugs.96boards.org/), click on the New menu item, then click on Consumer Edition Boards, then click on Helium, and finally fill in the form.
 -->
 
 ## 6. Building Software from Source Code <a name="section-6"></a>
